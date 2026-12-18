@@ -25,7 +25,7 @@ static ssize_t procfile_read(struct file *file __maybe_unused, char __user *buff
 
     current_time = ktime_get_real_seconds();
     if (current_time < (time64_t)BIRTH_TIMESTAMP)
-	      return -EINVAL;
+	    return -EINVAL;
     days_since_birth = (current_time - (time64_t)BIRTH_TIMESTAMP) / (time64_t)SECONDS_PER_DAY;
     len = scnprintf(message, sizeof(message), "Days since my birth: %llu\n", days_since_birth);
     return simple_read_from_buffer(buffer, buffer_length, offset, message, len);
@@ -45,7 +45,7 @@ static const struct file_operations proc_file_ops = {
 int tsulab_proc_create(void) {
     proc_file = proc_create(PROC_NAME, 0444, NULL, &proc_file_ops);
     if (!proc_file)
-	      return -ENOMEM;
+	    return -ENOMEM;
     return 0;
 }
 
