@@ -13,7 +13,7 @@
 static int __init tsulab_init(void) {
     int init_rc = tsulab_proc_create();
     if (init_rc)
-	      return init_rc;
+		return init_rc;
 
     init_rc = tsulab_work_init();
     if (init_rc) {
